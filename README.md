@@ -19,3 +19,4 @@ Specs written before this repo existed stay where they are.
 
 | Spec | Repos |
 | --- | --- |
+| [0001 Oxc toolchain](docs/specs/0001-oxc-toolchain.md) | akli-ui, personal-website, pokedex, akli-infrastructure, paper-plane, oxlint-config |
