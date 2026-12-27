@@ -67,7 +67,7 @@ akli-ui goes first. The baseline is worked out there with a local config, then m
 21. As the maintainer, I want Dependabot to bump every Oxc package together, so that Oxlint, Oxfmt, the type-aware backend, the JS plugin and the shared config never drift apart.
 22. As the maintainer, I want pokedex on the same Node and pnpm versions as the other repos, so that the shared config's requirements hold everywhere.
 23. As the maintainer, I want each repo's CLAUDE.md and README to describe the new tools, so that agents and readers aren't told to run ESLint or Prettier.
-24. As the maintainer, I want the oxlint-config repo set up with the agent skills workflow, so that it is planned and built the same way as the other repos.
+24. As the maintainer, I want the oxlint-config repo set up with the agent skills workflow and the same GitHub settings as the other repos, so that it is planned, built and protected the same way.
 25. As a visitor to any of the sites, I want nothing to change in what I see, so that this work stays invisible to me.
 
 ## Implementation Decisions
@@ -163,6 +163,15 @@ Every repo has the same scripts:
   - `Math.*` bans move to Oxlint's native `no-restricted-properties`, and the import and global restrictions to its native equivalents.
   - The `**` and `**=` bans move to `eslint-js/no-restricted-syntax`.
   - Gains Dependabot.
+
+### Repo settings
+
+- **`vandelay87/oxlint-config` matches the other repos' GitHub settings:**
+  - Public.
+  - Branches deleted on merge.
+  - `main` protected: pull requests required with no approvals needed, admins included, no force pushes and no deletion.
+  - Its CI check is required and branches must be up to date before merging, as in akli-ui and paper-plane.
+  - Secret scanning and push protection on.
 
 ### Documentation
 
