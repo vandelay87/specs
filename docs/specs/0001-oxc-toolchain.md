@@ -111,7 +111,7 @@ akli-ui goes first. The baseline is worked out there with a local config, then m
   - Globals: browser, Node, `awslambda`.
   - paper-plane's restrictions on core's imports, globals and `Math` functions.
   - paper-plane's test overrides.
-- **The package is the shared config for every repo except akli-ui's tool swap and type-aware PR.** akli-ui works out the baseline locally first. Moving it into the package and switching akli-ui to depend on it is a separate step, finished before personal-website starts.
+- **The package is the shared config for every repo except akli-ui's tool swap and type-aware PR.** akli-ui works out the baseline locally first. Building the package, publishing it and switching akli-ui to it are separate steps, all finished before personal-website starts.
 
 ### Type-aware linting
 
@@ -166,7 +166,7 @@ Every repo has the same scripts:
 
 ### Repo settings
 
-- **`vandelay87/oxlint-config` matches the other repos' GitHub settings:**
+- **`vandelay87/oxlint-config` matches the other repos' GitHub settings.** All of these are in place except the required CI check, which comes with the package:
   - Public.
   - Branches deleted on merge.
   - `main` protected: pull requests required with no approvals needed, admins included, no force pushes and no deletion.
@@ -198,14 +198,15 @@ Every repo has the same scripts:
 ## Further Notes
 
 - **Ticket order:**
-  1. akli-ui tool swap.
-  2. akli-ui type-aware PR.
-  3. Package extraction: creates `vandelay87/oxlint-config` with its workflow setup, publishes the first version and switches akli-ui to it.
-  4. personal-website tool swap, then its type-aware PR.
-  5. pokedex tool swap (including the Node, pnpm and Dependabot changes), then its type-aware PR.
-  6. akli-infrastructure tool swap, then its type-aware PR.
-  7. paper-plane tool swap, then its type-aware PR.
+  1. akli-ui tool swap, then its type-aware PR.
+  2. The package in `vandelay87/oxlint-config`, then its first publish, which is a human step because npm trusted publishing is set up on npmjs.com. Then akli-ui switches to the package.
+  3. personal-website tool swap, then its type-aware PR. personal-website is the package's first consumer outside akli-ui.
+  4. pokedex, akli-infrastructure and paper-plane, each a tool swap followed by its type-aware PR. They depend only on personal-website's tool swap, not on each other.
 
-  Each ticket lives in the repo it changes. The extraction ticket lives in akli-ui, because the repo it creates doesn't exist yet.
+  Two preparation tickets can start straight away:
+  - pokedex's Node, pnpm, Dependabot and `typecheck` changes.
+  - akli-infrastructure's switch to `const` arrow functions under its current ESLint.
+
+  Each ticket lives in the repo it changes. `vandelay87/oxlint-config` already exists, with the repo settings and agent skills workflow but no package yet.
 - **Alpha and pre-1.0 parts:** Oxfmt and the JS plugin API are pre-1.0 and can change between versions. Every Oxc bump arrives as one grouped Dependabot PR and runs the gates, so a breaking change fails CI instead of slipping through.
 - **If the copies of a layer's rules ever need to differ between repos**, the difference goes in that repo's own config, not in a new layer, unless more than one repo needs it.
